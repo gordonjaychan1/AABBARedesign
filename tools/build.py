@@ -95,35 +95,6 @@ INSTRUCTORS = [
 # (name, belts, {day: [times]}, photo shown on the block on the old Classes page)
 CLASSES = [
     ("Kids Beginners", "White to Orange Stripe Belt", {
-        "Mon": ["6:00 – 6:45 PM"], "Tue": ["4:00 – 4:45 PM"],
-        "Wed": ["4:00 – 4:45 PM", "6:00 – 6:45 PM"], "Thu": ["4:00 – 4:45 PM"], "Fri": ["4:00 – 4:45 PM"]},
-     "4f0023_faed16fd04b049038638d8ab0aa770c6~mv2.jpg"),
-    ("Kids Novice", "Blue to Purple Belt", {
-        "Mon": ["4:00 – 4:45 PM"], "Tue": ["6:00 – 6:45 PM"], "Wed": ["5:00 – 5:45 PM"],
-        "Thu": ["5:00 – 5:45 PM"], "Fri": ["5:00 – 5:45 PM"]},
-     "4f0023_2f0d375192dd4fae93770bd32607adc7~mv2.jpg"),
-    ("Kids Intermediate", "Purple Stripe to Red Belt", {
-        "Mon": ["5:00 – 5:45 PM"], "Tue": ["6:00 – 6:45 PM"], "Thu": ["5:00 – 5:45 PM"], "Fri": ["5:00 – 5:45 PM"]},
-     "4f0023_808280f8d2f14b598703bf8bcbbb1ab9~mv2.jpeg"),
-    ("Advanced Class", "Red, Brown, and Black Belt", {
-        "Tue": ["7:00 – 8:00 PM"], "Wed": ["7:00 – 8:00 PM"], "Thu": ["7:00 – 8:00 PM"]},
-     "4f0023_1fbca9b442764e30828e1c1630265101~mv2.jpg"),
-    ("All Members Karate", "Blue Belts and Above", {
-        "Mon": ["7:00 – 8:00 PM"], "Fri": ["6:00 – 7:00 PM"]},
-     "4f0023_ebda3d8b7f7f42be9029b20939732cf2~mv2.jpg"),
-    ("Competition Team Practice", "", {"Fri": ["7:00 – 9:15 PM"]},
-     "4f0023_94e399641ccc4382be8ef01aa5e93e7f~mv2.jpg"),
-    ("Weapons Class", "", {"Thu": ["6:00 – 6:45 PM"]},
-     "4f0023_6b0d422afcf1462cac92c5e5ce1ea5cb~mv2.jpg"),
-    ("Kumite Class", "Purple Belts and Above", {"Tue": ["5:00 – 5:45 PM"]},
-     "4f0023_ff513c1a7a9c4a1798e85ecdbadb8a67~mv2.jpg"),
-]
-# New schedule from Sensei Laura, starting December 1, 2026 (changes on Wednesdays). Until then the
-# Welcome and Classes pages offer both; from that date the pages show only this one. After it starts,
-# replace CLASSES with this list and remove SCHEDULE_CHANGE.
-SCHEDULE_CHANGE = datetime.date(2026, 12, 1)
-CLASSES_NEW = [
-    ("Kids Beginners", "White to Orange Stripe Belt", {
         "Mon": ["6:00 – 6:45 PM"], "Tue": ["4:00 – 4:45 PM"], "Wed": ["6:00 – 6:45 PM"],
         "Thu": ["4:00 – 4:45 PM"], "Fri": ["4:00 – 4:45 PM"]},
      "4f0023_faed16fd04b049038638d8ab0aa770c6~mv2.jpg"),
@@ -147,10 +118,8 @@ CLASSES_NEW = [
     ("Kumite Class", "Purple Belts and Above", {"Tue": ["5:00 – 5:45 PM"]},
      "4f0023_ff513c1a7a9c4a1798e85ecdbadb8a67~mv2.jpg"),
 ]
-SATURDAY = "Reserved for Promotions / Seminars / Private Lessons"
-SATURDAY_NEW = "Promotions / Seminars (every 3rd Saturday)"
-SATURDAY_NOTE = "Saturdays are reserved for promotions, seminars, and private lessons."
-SATURDAY_NOTE_NEW = "Promotions and seminars are held every third Saturday, 10:00 AM &ndash; 2:00 PM."
+SATURDAY = "Promotions / Seminars (every 3rd Saturday)"
+SATURDAY_NOTE = "Promotions and seminars are held every third Saturday, 10:00 AM &ndash; 2:00 PM."
 # Wide photos from the slideshow at the top of the old Classes page, in its order
 SLIDESHOW = [
     "4f0023_40d8149e1c264fbb8a22d32f32ee1a43~mv2.jpeg",
@@ -254,30 +223,18 @@ def ver(path):
     return hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
 
 
-def schedule_views(render):
-    """Both schedules with a switch, until SCHEDULE_CHANGE; js/main.js shows only the new one from that date."""
-    if datetime.date.today() >= SCHEDULE_CHANGE:
-        return render(CLASSES_NEW, SATURDAY_NEW, SATURDAY_NOTE_NEW)
-    return f"""<div class="sched-switch" data-sched-switch data-from="{SCHEDULE_CHANGE}">
-  <p class="sched-note">A new class schedule begins <b>December 1, {SCHEDULE_CHANGE.year}</b>, with changes on Wednesdays.</p>
-  <div class="filters" role="group" aria-label="Choose schedule"><button class="chip" data-sched="now" aria-pressed="true">Current Schedule</button><button class="chip" data-sched="new" aria-pressed="false">Starting December 1</button></div>
-</div>
-<div data-sched-view="now">{render(CLASSES, SATURDAY, SATURDAY_NOTE)}</div>
-<div data-sched-view="new" hidden>{render(CLASSES_NEW, SATURDAY_NEW, SATURDAY_NOTE_NEW)}</div>"""
-
-
-def day_cards(classes, saturday, _note=""):
+def day_cards():
     cards = []
     for a, full in DAYS:
         rows = []
-        for name, belts, sched, _ in classes:
+        for name, belts, sched, _ in CLASSES:
             for t in sched.get(a, []):
                 rows.append((t, name, belts))
         rows.sort(key=lambda r: (int(r[0].split(":")[0]) % 12 + (12 if "PM" in r[0] else 0), r[0]))
         lis = "".join(f"<li><b>{t}</b> {e(n)}{f' <span>({e(b)})</span>' if b else ''}</li>" for t, n, b in rows)
         cards.append(f'<article class="daycard"><h3>{full}</h3><ul>{lis}</ul>'
                      f'<img src="{photo(DAY_PHOTOS[a], 480, 330, a + ".jpg")}" alt="" loading="lazy" width="480" height="330"></article>')
-    cards.append(f'<article class="daycard"><h3>Saturday</h3><ul><li><b>10:00 AM &ndash; 2:00 PM</b> {saturday}</li></ul>'
+    cards.append(f'<article class="daycard"><h3>Saturday</h3><ul><li><b>10:00 AM &ndash; 2:00 PM</b> {SATURDAY}</li></ul>'
                  f'<img src="{photo(DAY_PHOTOS["Sat"], 480, 330, "Sat.jpg")}" alt="" loading="lazy" width="480" height="330"></article>')
     return '<div class="daygrid">' + "".join(cards) + "</div>"
 
@@ -361,7 +318,7 @@ def build_index():
   </div></div>
 </section>
 {title_block("Classes and Courses", anchor="schedule")}
-<section class="section"><div class="wrap narrow">{schedule_views(day_cards)}
+<section class="section"><div class="wrap narrow">{day_cards()}
   <p class="note">Check the <a href="calendar">monthly calendar</a> for holidays and special events.</p></div></section>
 <section class="section shihan"><div class="wrap narrow">
   <h2>Shihan Hultin &amp; His Dojo</h2>
@@ -381,14 +338,14 @@ def build_instructors():
     return page("instructors.html", "Instructors", body, "Meet the black belt instructors at All American Black Belt Academy.")
 
 
-def class_cards(classes, _saturday, sat_note):
+def class_cards():
     cards = []
-    for name, belts, sched, pic in classes:
+    for name, belts, sched, pic in CLASSES:
         rows = "".join(f'<li><b>{full}</b><span>{"<br>".join(sched[a])}</span></li>' for a, full in DAYS if a in sched)
         sub = f'<p class="belts">{e(belts)}</p>' if belts else ""
         cards.append(f'<article class="daycard classcard"><img src="{photo(pic, 540, 510, "class.jpg")}" alt="" loading="lazy" width="540" height="510">'
                      f'<h3>{e(name)}</h3>{sub}<ul class="times">{rows}</ul></article>')
-    return f'<div class="daygrid">{"".join(cards)}</div><p class="note">{sat_note}</p>'
+    return f'<div class="daygrid">{"".join(cards)}</div><p class="note">{SATURDAY_NOTE}</p>'
 
 
 def build_classes():
@@ -405,7 +362,7 @@ def build_classes():
     <button class="car-btn next" aria-label="Next photo">&#8250;</button>
   </div>
 </section>
-<section class="section"><div class="wrap">{schedule_views(class_cards)}
+<section class="section"><div class="wrap">{class_cards()}
   <p class="note">Check the <a href="calendar">monthly calendar</a> for holidays and special events.</p></div></section>""" + free_class()
     return page("classes.html", "Classes", body, "Class schedule by belt level: kids, advanced, kumite, weapons and competition team.")
 

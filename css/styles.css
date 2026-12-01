@@ -302,6 +302,3 @@ hr.gold { border: 0; height: 2px; background: var(--gold); margin: 0; }
   .cal-list > li { grid-template-columns: 1fr; gap: 2px; }
   .cal-title { font-size: 1.5rem; min-width: 0; }
 }
-.sched-switch { text-align: center; margin-bottom: 24px; }
-.sched-note { margin: 0 0 12px; font-size: 1.05rem; }
-.sched-switch .filters { justify-content: center; }
