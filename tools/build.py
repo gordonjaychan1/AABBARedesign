@@ -35,7 +35,7 @@ def photo(media_id, w, h=None, name=None):
 
 HERO = "82efacf67509447eb89b898a3ff6e3cd.jpg"  # belts photo used behind the intro text on the old site
 LOGO_FLAG = "5df506_41dbd700c0724e0cbffbe98cc6886d88~mv2.jpg"
-LOGO_FIST = "5df506_f9aea610ff0846b0b7c227760e09cf70~mv2.jpg"
+LOGO_FIST = "logo-shito-ryu.jpg"  # Shito-ryu fist patch from Sensei, Dec 2026
 DAY_PHOTOS = {
     "Mon": "4f0023_9cb74c4ca46d4424bddfc6e50283a875~mv2.jpeg",
     "Tue": "5df506_2f3d7d8dc1434443a4136c236e908e1a~mv2.jpg",
@@ -287,7 +287,7 @@ def page(fname, title, body, description, extra_body=""):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Affiliated with <a href="http://hayashiha.jp/english/news/index.html" target="_blank" rel="noopener">Japan Karatedo Hayashi-ha Shitoryukai</a>, <a href="http://www.usankf.org/" target="_blank" rel="noopener">USA NKF</a> and <a href="http://www.wkf.net" target="_blank" rel="noopener">WKF</a>.<br>
+    <p>Affiliated with <a href="http://www.usankf.org/" target="_blank" rel="noopener">USA NKF</a> and <a href="http://www.wkf.net" target="_blank" rel="noopener">WKF</a>.<br>
     Instruction is also offered through the San Ramon and Pleasant Hill community centers by Sensei Johanna Abello (3rd degree black belt) and William Fuentes (5th degree black belt).</p>
     <div class="social">{social}</div>
     <p class="copy">&copy; {datetime.date.today().year} {NAME} &middot; {e(ADDRESS)}</p>
@@ -302,7 +302,7 @@ def page(fname, title, body, description, extra_body=""):
 
 def title_block(h1, lead="", anchor=""):
     logos = f'<img class="logo" src="{photo(LOGO_FLAG, 240, 186, "logo.jpg")}" alt="" width="120" height="93">'
-    fist = f'<img class="logo" src="{photo(LOGO_FIST, 192, 208, "fist.jpg")}" alt="" width="96" height="104">'
+    fist = f'<img class="logo" src="{photo(LOGO_FIST, 210, 208, "fist.jpg")}" alt="" width="105" height="104">'
     return f"""<section class="pagehead"{f' id="{anchor}"' if anchor else ''}><div class="wrap narrow"><div class="headrow">{logos}<h1>{h1}</h1>{fist}</div><hr class="gold">{f'<p class="lead">{lead}</p>' if lead else ''}</div></section>"""
 
 

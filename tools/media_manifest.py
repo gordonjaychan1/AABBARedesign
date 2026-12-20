@@ -19,7 +19,7 @@ def ext(media_id):
 
 def photos():
     """[(wix media id, file name)] in a sensible order; an id used twice keeps its first name."""
-    items = [(build.HERO, "welcome-belts"), (build.LOGO_FLAG, "logo-aabba"), (build.LOGO_FIST, "logo-hayashi-ha")]
+    items = [(build.HERO, "welcome-belts"), (build.LOGO_FLAG, "logo-aabba")]  # LOGO_FIST was added after the Wix move
     days = dict(build.DAYS + [("Sat", "Saturday")])
     items += [(m, f"day-{days[d].lower()}") for d, m in build.DAY_PHOTOS.items()]
     items += [(c[3], f"class-{slug(c[0])}") for c in build.CLASSES]
